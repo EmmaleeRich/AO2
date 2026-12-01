@@ -5,20 +5,43 @@
 <button type="button" id="login_view">Login</button>
 <button type="button" id="signup_view">Signup</button>
 
-<% if (!!loginHidden) { %>
-    <form id="loginForm">
-        <div>I will see this</div>
-    </form>
-<% } %>
+<form id="loginForm" <% if (loginHidden) { %> hidden <% } %>>
+    <h2>Login</h2>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+</form>
 
-<% if (!!signupHidden) { %>
-    <form id="signupForm">
-        <div>And not this</div>
-    </form>
-<% } %>
+<form id="signupForm" <% if (signupHidden) { %> hidden <% } %>>
+    <h2>Signup</h2>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+</form>
 
 <script>
-    
+    let loginHidden = <%- loginHidden%>;
+    let signupHidden = <%- signupHidden%>;
+
+    let loginBtn = document.getElementById('login_view');
+    let signBtn = document.getElementById('signup_view');
+    let loginForm = document.getElementById("loginForm");
+    let signupForm = document.getElementById("signupForm");
+
+    function render() {
+        loginForm.hidden = loginHidden;
+        signupForm.hidden = signupHidden;
+    }
+
+    loginBtn.addEventListener('click', () => {
+        loginHidden = false;
+        signupHidden = true;
+        render();
+    });
+
+    signBtn.addEventListener('click', () => {
+        loginHidden = true;
+        signupHidden = false;
+        render();
+    });
 </script>
 
 <%- include('partials/footer.ejs')%>
