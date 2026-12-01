@@ -5,4 +5,20 @@
 <button type="button" id="login_view">Login</button>
 <button type="button" id="signup_view">Signup</button>
 
+<% if (!!loginHidden) { %>
+    <form id="loginForm">
+        <div>I will see this</div>
+    </form>
+<% } %>
+
+<% if (!!signupHidden) { %>
+    <form id="signupForm">
+        <div>And not this</div>
+    </form>
+<% } %>
+
+<script>
+    
+</script>
+
 <%- include('partials/footer.ejs')%>

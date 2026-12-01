@@ -3,7 +3,11 @@ var router = express.Router();
 var User = require('../model/user_schema.js');
 
 router.get('/', function(req, res) {
-    res.render('login', {user: req.user, pageTitle: 'Login/Signup'});
+    res.render('login', {loginHidden: true, signupHidden: false, pageTitle: 'Login/Signup'});
+})
+
+router.post('/signup', function(req, res) {
+    res.render('login', {pageTitle: 'Signup'});
 })
 
 module.exports = router;
