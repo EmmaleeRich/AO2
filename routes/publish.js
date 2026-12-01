@@ -2,7 +2,7 @@ var express = require('express');
 var router = express.Router();
 var Work = require('../model/work_schema.js');
 
-const blankWork = {id: null, title: "", anonymous: false, fandomTags : "", relationshipTags: "", generalTags : "", summary: "", chapters: [{title: "", text: ""}]}
+const blankWork = {id: null, title: "", anonymous: true, fandomTags : "", relationshipTags: "", generalTags : "", summary: "", chapters: [{title: "", text: ""}]}
 
 /* GET users listing. */
 router.get('/', function(req, res, next) {
@@ -41,7 +41,7 @@ router.post('/new', async (req, res) => {
         summary: work.summary,
         likes: 0,
         comments: [],
-        anonymous: work.anonymous,
+        anonymous: work.anonymous === "true" ?? false,
         userLikes: []
     })
     res.redirect(`/work/${created.id}`);
