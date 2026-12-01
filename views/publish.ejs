@@ -1,33 +1,34 @@
 <%- include('partials/header.ejs') %>
 
-<form action="/publish/<%= workID ?? "new" %>" method="POST">
+<form action="/publish/<%= work.id === "" || work.id == null? "new" : work.id %>" method="POST">
+    <input type="hidden" name="id" value="<%= work.id %>">
+    <input type="hidden" name="authorId" value="<%="null"%>">
     <label for="titleInput">Title: </label>
-    <input type="text" id="titleInput" name="title">
+    <input type="text" id="titleInput" name="title" value="<%= work.title%>">
     <label for="anonCheckbox">Publish Anonymously </label>
-    <input type="checkbox" id="anonCheckbox" name="anonymous">
+    <input type="checkbox" id="anonCheckbox" name="anonymous" value="<%= work.anonymous%>">
     <label for="fandomInput">Fandoms: </label>
-    <input type="text" id="fandomInput" name="fandomTags">
+    <input type="text" id="fandomInput" name="fandomTags" value="<%= work.fandomTags %>">
     <label for="relationshipInput">Relationships: </label>
-    <input type="text" id="relationshipInput" name="relationshipTags">
+    <input type="text" id="relationshipInput" name="relationshipTags" value="<%= work.relationshipTags %>">
     <label for="tagInput">Tags: </label>
-    <input type="text" id="tagInput" name="generalTags">
+    <input type="text" id="tagInput" name="generalTags" value="<%= work.generalTags %>">
     <label for="summaryInput">Summary: </label>
-    <input type="text" id="summaryInput" name="summary">
+    <input type="text" id="summaryInput" name="summary" value="<%= work.summary %>">
 
     <h3>Chapters</h3>
-
-    <% for (let i = 1; i <= chapters.length; i++) { %>
+    <% for (let i = 0; i < work.chapters.length; i++) { %>
         <article class="chapterInputBlock">
-            <h4>Chapter <%= i %></h4>
+            <h4>Chapter <%= i + 1 %></h4>
             <label for="chapterTitleInput<%= i %>">Title: </label>
-            <input type="text" id="chapterTitleInput<%= i %>" name="chapter[<%= i %>].title" value="<%= chapters[i - 1].title %>">
+            <input type="text" id="chapterTitleInput<%= i %>" name="chapters[<%= i %>][title]" value="<%= work.chapters[i].title %>">
             <label for="chapterTextInput<%= i %>"></label>
-            <input type="text" id="chapterTextInput<%= i %>" name="chapter[<%= i %>].text" value="<%= chapters[i - 1].text %>">
+            <input type="text" id="chapterTextInput<%= i %>" name="chapters[<%= i %>][text]" value="<%= work.chapters[i].text %>">
         </article>
     <% } %>
-        <button type="submit" formaction="/publish/<%= workID ?? "new" %>/add-chapter" formmethod="POST">Add Chapter</button>
-    <% if (chapters.length > 1){ %>
-        <button type="submit" formaction="/publish/<%= workID ?? "new" %>/remove-chapter" formmethod="POST">Remove Chapter</button>
+        <button type="submit" formaction="/publish/add-chapter" formmethod="POST">Add Chapter</button>
+    <% if (work.chapters.length > 1){ %>
+        <button type="submit" formaction="/publish/remove-chapter" formmethod="POST">Remove Chapter</button>
     <% } %>
     <button type="submit">Publish</button>
 
