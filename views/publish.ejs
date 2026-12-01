@@ -6,7 +6,7 @@
     <label for="titleInput">Title: </label>
     <input type="text" id="titleInput" name="title" value="<%= work.title%>">
     <label for="anonCheckbox">Publish Anonymously </label>
-    <input type="checkbox" id="anonCheckbox" name="anonymous" value="<%= work.anonymous%>">
+    <input type="checkbox" id="anonCheckbox" name="anonymous" value="true" <% if (work.anonymous) {%>checked<% } %>>
     <label for="fandomInput">Fandoms: </label>
     <input type="text" id="fandomInput" name="fandomTags" value="<%= work.fandomTags %>">
     <label for="relationshipInput">Relationships: </label>
