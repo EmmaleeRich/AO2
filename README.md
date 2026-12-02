@@ -1,2 +1,7 @@
 # AO2
-AO3 is dead. So we're remaking it.
+Run Instructions:
+    run npm install
+    fill in .env with links to your database
+
+User Instructions:
+    open localhost:3000 in a browser
