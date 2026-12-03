@@ -5,16 +5,20 @@
 <button type="button" id="login_view">Login</button>
 <button type="button" id="signup_view">Signup</button>
 
-<form id="loginForm" <% if (loginHidden) { %> hidden <% } %>>
+<form id="loginForm" action="/login/findUser" method="POST" <% if (loginHidden) { %> hidden <% } %>>
     <h2>Login</h2>
-    <input type="text" placeholder="Username">
-    <input type="password" placeholder="Password">
+    <input type="text" name="loginUser" placeholder="Username" value=<%=loginUsernamePlaceholder%>>
+    <input type="password" name="loginPass" placeholder="Password" value=<%=loginPasswordPlaceholder%>>
+    <button type="submit">Login</button>
+    <div><%=loginErrorMessage%></div>
 </form>
 
-<form id="signupForm" <% if (signupHidden) { %> hidden <% } %>>
+<form id="signupForm" action="/login/signup" method="POST"<% if (signupHidden) { %> hidden <% } %>>
     <h2>Signup</h2>
-    <input type="text" placeholder="Username">
-    <input type="password" placeholder="Password">
+    <input type="text" name="signupUser" placeholder="Enter Username" value=<%=signupUsernamePlaceholder%>>
+    <input type="password" name="signupPass" placeholder="Enter Password" value=<%=signupPasswordPlaceholder%>>
+    <button type="submit">Signup</button>
+    <div><%=signupErrorMessage%></div>
 </form>
 
 <script>

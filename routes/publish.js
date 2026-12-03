@@ -2,10 +2,15 @@ var express = require('express');
 var router = express.Router();
 var Work = require('../model/work_schema.js');
 
+function requireLogin(req, res, next) {
+    if (!req.session.userId) return res.redirect('/login');
+    next();
+}
+
 const blankWork = {id: null, title: "", anonymous: true, fandomTags : "", relationshipTags: "", generalTags : "", summary: "", chapters: [{title: "", text: ""}]}
 
 /* GET users listing. */
-router.get('/', function(req, res, next) {
+router.get('/', requireLogin, function(req, res, next) {
     res.redirect('publish/new');
 });
 
