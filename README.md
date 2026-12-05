@@ -1,11 +1,10 @@
 # AO2
 Run Instructions:
 
-    Must have a instance of mongodb running
-    fill in .env with links to your mongo database
-
     run npm install
     npm run
+
+    fill in .env with links to your mongo database
 
 User Instructions:
 

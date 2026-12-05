@@ -10,7 +10,7 @@ const workSchema = new mongoose.Schema({
     published: {type: Date, required: true},
     lastEdited: {type: Date, required: true},
     chapters: {type: Array, required: true},
-    summary: {type: String},
+    summary: {type: String, required: true},
     likes: {type: Number},
     comments: {type: Array},
     anonymous: {type: Boolean, required: true},
