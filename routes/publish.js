@@ -2,7 +2,7 @@ var express = require('express');
 var router = express.Router();
 var Work = require('../model/work_schema.js');
 
-const blankWork = {id: null, title: "", anonymous: true, fandomTags : "", relationshipTags: "", generalTags : "", summary: "", chapters: [{title: "", text: ""}]}
+const blankWork = {id: null, title: "", anonymous: false, fandomTags : "", relationshipTags: "", generalTags : "", summary: "", chapters: [{title: "", text: ""}]}
 
 /* GET users listing. */
 router.get('/', function(req, res, next) {
@@ -33,11 +33,11 @@ router.post('/remove-chapter', (req, res) => {
 
 router.post('/new', async (req, res) => {
     let result = validateWork(req.body);
-    console.log(result)
     if (result.errors){
         return res.status(400).render('publish', {errors: result.errors, work: req.body, pageTitle: "Publish"});
     }
     let work = result.work;
+    console.log(work);
     let created = await Work.create({
         title: work.title,
         fandomTags: work.fandomTags,
@@ -47,7 +47,7 @@ router.post('/new', async (req, res) => {
         published: new Date(),
         lastEdited: new Date(),
         chapters: work.chapters,
-        summary: work.summary,
+        summary: work.summary ?? " ",
         likes: 0,
         comments: [],
         anonymous: work.anonymous === "true" ?? false,
@@ -69,16 +69,20 @@ router.post('/:id', async (req, res) => {
         generalTags: work.generalTags,
         lastEdited: new Date(),
         chapters: work.chapters,
-        summary: work.summary,
+        summary: work.summary ?? "",
         anonymous: work.anonymous === "true" ?? false,
     })
-    if (!created) res.status(400).render('publish', {work: req.body, pageTitle: "Publish", errors : {main : "Could not find work with that id."}});
+    if (!created) res.status(400).render('publish', {work: req.body, pageTitle: "Publish", errors : [{main : "Could not find work with that id."}]});
     res.status(201).redirect(`/work/${created.id}`);
 });
 
 const parseTags = (csv) => {
     if (isBlankOrNull(csv)) return [];
-    return csv.trim().split(",");
+    let list = csv.trim().split(",");
+    for (let i = 0; i < list.length; i++) {
+        if (list[i].trim() === "") list.splice(i, 1);
+    }
+    return list
 }
 
 // returns list of errors if something has invalid values
@@ -102,10 +106,12 @@ const validateWork = (work) => {
     //TODO: validate author ID
     for (let i = 0; i < work.chapters.length; i++) {
         if (isBlankOrNull(work.chapters[i].text)){
+            if (!errors.chapters) errors.chapters = []
+            errors.chapters[i] = errors.chapters[i] || {};
             errors.chapters[i].text = "Chapter cannot be blank";
         }
     }
-    if (errors) return {errors}
+    if (Object.keys(errors).length !== 0){ return {errors}}
     work.fandomTags = fandomTags;
     work.relationshipTags = relationshipTags;
     work.generalTags = generalTags;
@@ -114,6 +120,7 @@ const validateWork = (work) => {
             work.chapters[i].title = `Chapter ${i + 1}`
         }
     }
+    return {work}
 }
 
 const getWork = async (id) => {
@@ -128,7 +135,7 @@ const getWork = async (id) => {
 const turnTagsToString = (tagArray) => {
     let tagString = "";
     tagArray.map(tag => {tagString += tag + ", "});
-    if (tagString) tagString.slice(0, -2);
+    if (tagString) tagString = tagString.slice(0, -2);
     return tagString
 }
 
