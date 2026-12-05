@@ -1,20 +1,26 @@
 <%- include('partials/header.ejs') %>
 
 <form action="/publish/<%= work.id === "" || work.id == null? "new" : work.id %>" method="POST">
+    <p class="error-message"><%= errors.main %></p>
     <input type="hidden" name="id" value="<%= work.id %>">
     <input type="hidden" name="authorId" value="<%="null"%>">
     <label for="titleInput">Title: </label>
     <input type="text" id="titleInput" name="title" value="<%= work.title%>">
+    <p class="error-message"><%= errors.title ?? ""%></p>
     <label for="anonCheckbox">Publish Anonymously </label>
     <input type="checkbox" id="anonCheckbox" name="anonymous" value="true" <% if (work.anonymous) {%>checked<% } %>>
     <label for="fandomInput">Fandoms: </label>
     <input type="text" id="fandomInput" name="fandomTags" value="<%= work.fandomTags %>">
+    <p class="error-message"><%= errors.fandomTags ?? ""%></p>
     <label for="relationshipInput">Relationships: </label>
     <input type="text" id="relationshipInput" name="relationshipTags" value="<%= work.relationshipTags %>">
+    <p class="error-message"><%= errors.relationshipTags ?? ""%></p>
     <label for="tagInput">Tags: </label>
     <input type="text" id="tagInput" name="generalTags" value="<%= work.generalTags %>">
+    <p class="error-message"><%= errors.generalTags ?? ""%></p>
     <label for="summaryInput">Summary: </label>
-    <input type="text" id="summaryInput" name="summary" value="<%= work.summary %>">
+    <textarea id="summaryInput" name="summary"><%= work.summary %></textarea>
+    <p class="error-message"><%= errors.summary ?? ""%></p>
 
     <h3>Chapters</h3>
     <% for (let i = 0; i < work.chapters.length; i++) { %>
@@ -23,7 +29,8 @@
             <label for="chapterTitleInput<%= i %>">Title: </label>
             <input type="text" id="chapterTitleInput<%= i %>" name="chapters[<%= i %>][title]" value="<%= work.chapters[i].title %>">
             <label for="chapterTextInput<%= i %>"></label>
-            <input type="text" id="chapterTextInput<%= i %>" name="chapters[<%= i %>][text]" value="<%= work.chapters[i].text %>">
+            <textarea id="chapterTextInput<%= i %>" name="chapters[<%= i %>][text]"><%= work.chapters[i].text %></textarea>
+            <p class="error-message"><%= errors?.chapters?.[i].text ?? ""%></p>
         </article>
     <% } %>
         <button type="submit" formaction="/publish/add-chapter" formmethod="POST">Add Chapter</button>
