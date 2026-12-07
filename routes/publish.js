@@ -25,6 +25,20 @@ router.get('/:id', requireLogin, async (req, res) => {
     res.render('publish',{ pageTitle: "Publish", work, errors: []});
 });
 
+router.get('/delete/:id', requireLogin, async (req ,res) => {
+    const work = await Work.findById(req.params.id)
+    if (req.session.userId !== work.authorId) return res.status(403).redirect('/login');
+    res.render('delete', {id : work.id, workName: work.title, pageTitle: "Delete"});
+})
+
+router.post('/delete/:id', requireLogin, async (req ,res) => {
+    const work = await Work.findById(req.params.id)
+    if (req.session.userId !== work.authorId) return res.status(403).redirect('/login');
+    await Work.findByIdAndDelete(req.params.id);
+    res.status(204).redirect("/works/your-works");
+})
+
+
 router.post('/add-chapter', requireLogin, (req, res) => {
     let work = req.body;
     work.chapters.push({title: "", text: ""});

@@ -1,0 +1,10 @@
+<%- include('partials/header.ejs') %>
+
+<form action="/publish/delete/<%= id %>" method="POST">
+    <label>Are you sure you want to delete <%= workName %>?</label>
+    <button>DELETE</button>
+</form>
+
+
+
+<%- include('partials/footer.ejs') %>

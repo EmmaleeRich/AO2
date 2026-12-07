@@ -18,6 +18,26 @@ router.get('/', async function (req, res) {
     res.render('works', {filter, filterType, totalWorksCount, works, pageTitle: 'Works'});
 });
 
+router.get('/your-works', requireLogin, async (req, res) => {
+    userId = req.session.userId
+    let works = await Work.find({authorId : userId}).lean();
+    await Promise.all(
+        works.map(async (work) => {
+            await getAuthorName(work);
+        })
+    );
+    const totalWorksCount = works.length ?? 0;
+    res.render('yourWorks', {totalWorksCount, works, pageTitle: 'Works'})
+})
+
+router.get('/publish/:id', (req, res) => {
+    res.redirect(`/publish/${req.params.id}`);
+})
+
+router.get('/publish/delete/:id', (req, res) => {
+    res.redirect(`/publish/delete/${req.params.id}`);
+})
+
 
 const filterWorks = (works, filterType, filter) => {
     if (!filter) return works;
@@ -43,6 +63,11 @@ const getAuthorName = async (work) => {
     const author = await User.findById(work.authorId);
     work.authorName = author.username;
     return work;
+}
+
+function requireLogin(req, res, next) {
+    if (!req.session.userId) return res.status(401).redirect('/login');
+    next();
 }
 
 module.exports = router;

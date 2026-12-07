@@ -1,0 +1,32 @@
+<%- include('partials/header.ejs') %>
+
+<h2>'Your Works'</h2>
+<p class="shownCount">Showing <%= works.length %> of <%= totalWorksCount %></p>
+<% for (work of works) { %>
+    <article class="card">
+        <h3><a href="/work/<%= work._id %>"><%= work.title %></a> by <a href="/works?filterType=author&filter=<%= encodeURIComponent(work.authorName) %>"><%= work.authorName %></a></h3>
+        <div>
+        <h4>Fandoms: </h4>
+            <% for (tag of work.fandomTags) { %>
+                <a href="/works?filterType=fandom&filter=<%= encodeURIComponent(tag) %>"> <%= tag %></a>,
+            <% } %>
+        </div>
+        <div>
+        <h4>Relationships: </h4>
+            <% for (tag of work.relationshipTags) { %>
+                  <a href="/works?filterType=relationship&filter=<%= encodeURIComponent(tag) %>"><%= tag %></a>,
+            <% } %>
+        </div>
+        <div>
+        <h4>Tags: </h4> 
+            <% for (tag of work.generalTags) { %>
+                <a href="/works?filterType=tag&filter=<%= encodeURIComponent(tag) %>"><%= tag %></a>,
+            <% } %>
+        </div>
+        <p><%= work.summary %></p>
+        <a href="publish/<%= work._id %>">Edit</a>
+        <a href="publish/delete/<%= work._id %>">Delete</a>
+    </article>
+<% } %>
+
+<%- include('partials/footer.ejs') %>
