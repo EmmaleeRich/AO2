@@ -1,16 +1,17 @@
 <%- include('partials/header.ejs') %>
 <% let chapterNum = 0%>
 
+<article class="work">
     <h1 id="story_name"><%=story_name%></h1>
     <h2 id="author_name"><%=author%></h2>
     <div class="page">
         <h2 id="chapter_title"><%=text_array[chapterNum]['title']%></h2>
-        <p id="chapter_text"><%=text_array[chapterNum]['text']%></p>
+        <p id="chapter_text" class="preserve-lines"><%=text_array[chapterNum]['text']%></p>
     </div>
 
-    <button id="previous" type="button">&larr;Previous</button>
-    <button id="next" type="button">Next&rarr;</button>
-
+    <button id="previous" type="button" class="searchButton">&larr;Previous</button>
+    <button id="next" type="button" class="searchButton">Next&rarr;</button>
+</article>
 <script>
         let chapterNum = <%- chapterNum %>;
         let text_array = <%- JSON.stringify(text_array) %>;
