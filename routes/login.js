@@ -21,7 +21,7 @@ router.post('/signup', async function(req, res) {
         });
         req.session.regenerate(() => {
             req.session.userId = created._id.toString();
-            res.redirect('/publish');
+            res.redirect('/works/your-works');
         })
     } else {
         res.render('login', {loginHidden: true, signupHidden: false, pageTitle: 'Login/Signup',
@@ -38,7 +38,7 @@ router.post('/findUser', async function(req, res) {
     if (user && (await bcrypt.compare(password, user.password))) {
         req.session.regenerate(() => {
             req.session.userId = user._id.toString();
-            res.redirect('/publish');
+            res.redirect('/works/your-works');
         })
     } else {
         res.render('login', {loginHidden: false, signupHidden: true, pageTitle: 'Login/Signup',

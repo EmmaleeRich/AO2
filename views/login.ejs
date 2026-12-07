@@ -1,9 +1,11 @@
 <%- include('partials/header.ejs')%>
 
-<h1>Login/Signup</h1>
+<article class="loginArticle">
+    <h1>Login/Signup</h1>
 
-<button type="button" id="login_view" class="searchButton">Login</button>
-<button type="button" id="signup_view" class="searchButton">Signup</button>
+    <button type="button" id="login_view" class="searchButton">Login</button>
+    <button type="button" id="signup_view" class="searchButton">Signup</button>
+</article>
 
 <form id="loginForm" action="/login/findUser" method="POST" <% if (loginHidden) { %> hidden <% } %> class="form">
     <h2>Login</h2>

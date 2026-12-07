@@ -2,9 +2,10 @@
 Run Instructions:
 
     run npm install
-    npm run
 
     fill in .env with links to your mongo database
+
+    npm run
 
 User Instructions:
 

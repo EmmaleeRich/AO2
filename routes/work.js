@@ -10,7 +10,7 @@ router.get('/:id', async function (req, res, next) {
             req.params.id,
             'title chapters -_id authorId'
         ).lean();
-        const user = await User.findById(work.authorId, 'username -password').lean();
+        const user = await User.findById(work.authorId, 'username').lean();
         if (!user || work.anonymous) {
             username = "Anonymous";
         } else {

@@ -151,3 +151,8 @@ input{
   border-radius: 10px;
   background-color: #f4f0ec;
 }
+
+.loginArticle {
+  padding: 10px;
+  margin: 5px;
+}
