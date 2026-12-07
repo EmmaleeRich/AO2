@@ -136,3 +136,10 @@ input{
   border-top-style: dotted;
 }
 
+.preserve-lines {
+  white-space: pre-line;
+}
+
+.btn {
+
+}
