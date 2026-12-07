@@ -3,7 +3,6 @@
 <form action="/publish/<%= work.id === "" || work.id == null? "new" : work.id %>" method="POST">
     <p class="error-message"><%= errors.main %></p>
     <input type="hidden" name="id" value="<%= work.id %>">
-    <input type="hidden" name="authorId" value="<%="null"%>">
     <label for="titleInput">Title: </label>
     <input type="text" id="titleInput" name="title" value="<%= work.title%>">
     <p class="error-message"><%= errors.title ?? ""%></p>

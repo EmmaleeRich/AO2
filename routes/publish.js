@@ -5,7 +5,7 @@ var Work = require('../model/work_schema.js');
 const blankWork = {id: null, title: "", anonymous: false, fandomTags : "", relationshipTags: "", generalTags : "", summary: "", chapters: [{title: "", text: ""}]}
 
 function requireLogin(req, res, next) {
-    if (!req.session.userId) return res.redirect('/login');
+    if (!req.session.userId) return res.status(401).redirect('/login');
     next();
 }
 
@@ -14,41 +14,41 @@ router.get('/', requireLogin, function(req, res, next) {
     res.redirect('publish/new');
 });
 
-router.get('/new', (req, res) => {
+router.get('/new', requireLogin, (req, res) => {
     res.render('publish',{ pageTitle: "Publish", work: blankWork, errors: []});
 });
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', requireLogin, async (req, res) => {
     const work = await getWork(req.params.id);
+    if (req.session.userId !== work.authorId) return res.status(403).redirect('/login');
     if (!work) res.status(404).redirect('publish/new');
     res.render('publish',{ pageTitle: "Publish", work, errors: []});
 });
 
-router.post('/add-chapter', (req, res) => {
+router.post('/add-chapter', requireLogin, (req, res) => {
     let work = req.body;
     work.chapters.push({title: "", text: ""});
     res.render('publish', {work, pageTitle: "publish", errors: []});
 });
 
-router.post('/remove-chapter', (req, res) => {
+router.post('/remove-chapter', requireLogin, (req, res) => {
     let work = req.body;
     if (work.chapters && work.chapters.length > 1) work.chapters.pop();
     res.render('publish', {work, pageTitle: "Publish", errors: []});
 });
 
-router.post('/new', async (req, res) => {
+router.post('/new', requireLogin, async (req, res) => {
     let result = validateWork(req.body);
     if (result.errors){
         return res.status(400).render('publish', {errors: result.errors, work: req.body, pageTitle: "Publish"});
     }
     let work = result.work;
-    console.log(work);
     let created = await Work.create({
         title: work.title,
         fandomTags: work.fandomTags,
         relationshipTags: work.relationshipTags,
         generalTags: work.generalTags,
-        authorId: work.authorId,
+        authorId: req.session.userId,
         published: new Date(),
         lastEdited: new Date(),
         chapters: work.chapters,
@@ -61,12 +61,13 @@ router.post('/new', async (req, res) => {
     res.status(201).redirect(`/work/${created.id}`);
 });
 
-router.post('/:id', async (req, res) => {
+router.post('/:id', requireLogin, async (req, res) => {
     let result = validateWork(req.body);
     if (result.errors){
         return res.status(400).render('publish', {errors: result.errors, work: req.body, pageTitle: "Publish"});
     }
     let work = result.work;
+    if (req.session.userId !== req.params.authorId) return res.status(403).redirect('/login');
     let created = await Work.findByIdAndUpdate(req.params.id, {
         title: work.title,
         fandomTags: work.fandomTags,
@@ -108,7 +109,6 @@ const validateWork = (work) => {
     if (generalTags.error) {
         errors.generalTags = generalTags.error
     }
-    //TODO: validate author ID
     for (let i = 0; i < work.chapters.length; i++) {
         if (isBlankOrNull(work.chapters[i].text)){
             if (!errors.chapters) errors.chapters = []
