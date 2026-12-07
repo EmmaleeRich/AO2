@@ -1,27 +1,38 @@
 <%- include('partials/header.ejs') %>
 
-<form action="/publish/<%= work.id === "" || work.id == null? "new" : work.id %>" method="POST">
+<form action="/publish/<%= work.id === "" || work.id == null? "new" : work.id %>" method="POST" class="publish-form">
     <p class="error-message"><%= errors.main %></p>
     <input type="hidden" name="id" value="<%= work.id %>">
-    <label for="titleInput">Title: </label>
-    <input type="text" id="titleInput" name="title" value="<%= work.title%>">
-    <p class="error-message"><%= errors.title ?? ""%></p>
-    <label for="anonCheckbox">Publish Anonymously </label>
-    <input type="checkbox" id="anonCheckbox" name="anonymous" value="true" <% if (work.anonymous) {%>checked<% } %>>
-    <label for="fandomInput">Fandoms: </label>
-    <input type="text" id="fandomInput" name="fandomTags" value="<%= work.fandomTags %>">
-    <p class="error-message"><%= errors.fandomTags ?? ""%></p>
-    <label for="relationshipInput">Relationships: </label>
-    <input type="text" id="relationshipInput" name="relationshipTags" value="<%= work.relationshipTags %>">
-    <p class="error-message"><%= errors.relationshipTags ?? ""%></p>
-    <label for="tagInput">Tags: </label>
-    <input type="text" id="tagInput" name="generalTags" value="<%= work.generalTags %>">
-    <p class="error-message"><%= errors.generalTags ?? ""%></p>
-    <label for="summaryInput">Summary: </label>
-    <textarea id="summaryInput" name="summary"><%= work.summary %></textarea>
-    <p class="error-message"><%= errors.summary ?? ""%></p>
+    <div class="publish-form-line">
+        <label for="titleInput">Title: </label>
+        <input type="text" id="titleInput" name="title" value="<%= work.title%>">
+        <p class="error-message"><%= errors.title ?? ""%></p>
+        <label for="anonCheckbox">Publish Anonymously </label>
+        <input class="publish-form-checkbox" type="checkbox" id="anonCheckbox" name="anonymous" value="true" <% if (work.anonymous) {%>checked<% } %>>
+    </div>
+    <div class="publish-form-line">
+        <label for="fandomInput">Fandoms: </label>
+        <input type="text" id="fandomInput" name="fandomTags" value="<%= work.fandomTags %>">
+        <p class="error-message"><%= errors.fandomTags ?? ""%></p>
+    </div>
+    <div class="publish-form-line">
+        <label for="relationshipInput">Relationships: </label>
+        <input type="text" id="relationshipInput" name="relationshipTags" value="<%= work.relationshipTags %>">
+        <p class="error-message"><%= errors.relationshipTags ?? ""%></p>
+    </div>
+    <div class="publish-form-line">
+        <label for="tagInput">Tags: </label>
+        <input type="text" id="tagInput" name="generalTags" value="<%= work.generalTags %>">
+        <p class="error-message"><%= errors.generalTags ?? ""%></p>
+    </div>
+    <div class="publish-form-line">
+        <label for="summaryInput">Summary: </label>
+        <textarea id="summaryInput" name="summary"><%= work.summary %></textarea>
+        <p class="error-message"><%= errors.summary ?? ""%></p>
+    </div>
 
-    <h3>Chapters</h3>
+    <div class="chapters">
+    <h3 id="chaptersHeading">Chapters</h3>
     <% for (let i = 0; i < work.chapters.length; i++) { %>
         <article class="chapterInputBlock">
             <h4>Chapter <%= i + 1 %></h4>
@@ -32,11 +43,12 @@
             <p class="error-message"><%= errors?.chapters?.[i].text ?? ""%></p>
         </article>
     <% } %>
-    <button type="submit" formaction="/publish/add-chapter" formmethod="POST">Add Chapter</button>
+    <button type="submit" formaction="/publish/add-chapter" formmethod="POST" class="publish-button">Add Chapter</button>
     <% if (work.chapters.length > 1){ %>
-        <button type="submit" formaction="/publish/remove-chapter" formmethod="POST">Remove Chapter</button>
+        <button type="submit" formaction="/publish/remove-chapter" formmethod="POST" class="publish-button">Remove Chapter</button>
     <% } %>
-    <button type="submit">Publish</button>
+    <button type="submit" class="publish-button">Publish</button>
+    </div>
 
 </form>
 

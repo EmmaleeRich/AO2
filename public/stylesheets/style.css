@@ -156,3 +156,46 @@ input{
   padding: 10px;
   margin: 5px;
 }
+
+.publish-form{
+  margin: 20px;
+}
+
+.publish-form label {
+  font-size: 20px;
+}
+
+.publish-form-checkbox {
+  width: 18px;
+}
+
+.publish-form-line{
+  display: flex;
+  align-items: flex-start;
+  margin: 10px 0;
+}
+
+.publish-form textarea {
+  width: 90%;
+  field-sizing: content;
+  resize: none;
+}
+
+.chapters {
+    text-align: center;
+}
+
+#chaptersHeading {
+  font-size: 25px;
+  text-decoration-line: underline;
+}
+
+.chapters h4 {
+  font-size: 20px;
+}
+
+.publish-button {
+  margin: 0 20px 0 0;
+  background: #00651d;
+  color: #fff;
+}
