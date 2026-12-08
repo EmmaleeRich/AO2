@@ -10,3 +10,7 @@ Run Instructions:
 User Instructions:
 
     open localhost:3000 in a browser
+
+Test:
+
+    npm run test

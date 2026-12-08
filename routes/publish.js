@@ -5,7 +5,7 @@ var Work = require('../model/work_schema.js');
 const blankWork = {id: null, title: "", anonymous: false, fandomTags : "", relationshipTags: "", generalTags : "", summary: "", chapters: [{title: "", text: ""}]}
 
 function requireLogin(req, res, next) {
-    if (!req.session.userId) return res.status(401).redirect('/login');
+    if (!req.session.userId) return res.redirect('/login');
     next();
 }
 
